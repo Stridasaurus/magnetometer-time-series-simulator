@@ -1,4 +1,4 @@
-name: mhd_env
+name: mhd-env
 channels:
   - conda-forge
   - defaults

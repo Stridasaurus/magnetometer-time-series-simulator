@@ -4,9 +4,9 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Environment
 
-Uses the `mhd_env` conda environment.
+Uses the `mhd-env` conda environment.
 
-Launch Jupyter from `base` and select the `mhd_env` kernel:
+Launch Jupyter from `base` and select the `mhd-env` kernel:
 ```bash
 conda activate base
 jupyter notebook "mag-sim.ipynb"
@@ -15,7 +15,7 @@ jupyter notebook "mag-sim.ipynb"
 ### First-time setup on a new machine
 ```bash
 conda env create -f environment.yml
-conda run -n mhd_env python -m ipykernel install --user --name=mhd_env --display-name="mhd_env"
+conda run -n mhd-env python -m ipykernel install --user --name=mhd-env --display-name="mhd-env"
 ```
 `environment.yml` includes the package in editable mode (`-e .`), so no separate pip install step is needed.
 
@@ -23,18 +23,18 @@ conda run -n mhd_env python -m ipykernel install --user --name=mhd_env --display
 
 Run all tests:
 ```bash
-conda run -n mhd_env pytest tests/
+conda run -n mhd-env pytest tests/
 ```
 
 Run a single test file or specific test:
 ```bash
-conda run -n mhd_env pytest tests/test_sources.py -v
-conda run -n mhd_env pytest tests/test_simulator.py::test_generate_batch_shape -v
+conda run -n mhd-env pytest tests/test_sources.py -v
+conda run -n mhd-env pytest tests/test_simulator.py::test_generate_batch_shape -v
 ```
 
 Run tests with coverage:
 ```bash
-conda run -n mhd_env pytest --cov=magsim tests/
+conda run -n mhd-env pytest --cov=magsim tests/
 ```
 
 ## Data dependency
