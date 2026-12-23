@@ -4,37 +4,29 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Environment
 
-Uses the `mhd-env` conda environment.
+`uv sync` makes `.venv` from `uv.lock`, on any computer, with this package installed in
+editable mode. VS Code offers `.venv` as the kernel for `mag-sim.ipynb`. In JupyterLab:
 
-Launch Jupyter from `base` and select the `mhd-env` kernel:
 ```bash
-conda activate base
-jupyter notebook "mag-sim.ipynb"
+uv run --with jupyterlab jupyter lab mag-sim.ipynb
 ```
-
-### First-time setup on a new machine
-```bash
-conda env create -f environment.yml
-conda run -n mhd-env python -m ipykernel install --user --name=mhd-env --display-name="mhd-env"
-```
-`environment.yml` includes the package in editable mode (`-e .`), so no separate pip install step is needed.
 
 ## Commands
 
 Run all tests:
 ```bash
-conda run -n mhd-env pytest tests/
+uv run pytest tests/
 ```
 
 Run a single test file or specific test:
 ```bash
-conda run -n mhd-env pytest tests/test_sources.py -v
-conda run -n mhd-env pytest tests/test_simulator.py::test_generate_batch_shape -v
+uv run pytest tests/test_sources.py -v
+uv run pytest tests/test_simulator.py::test_generate_batch_shape -v
 ```
 
 Run tests with coverage:
 ```bash
-conda run -n mhd-env pytest --cov=magsim tests/
+uv run pytest --cov=magsim tests/
 ```
 
 ## Data dependency
